@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refer-A-Friend | TMGM</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-dark: #0B1426;
+  --navy: #0F1E36;
+  --navy-light: #152A4A;
+  --blue-primary: #2563EB;
+  --blue-hover: #1D4ED8;
+  --blue-bright: #3B82F6;
+  --green: #22C55E;
+  --gold: #F59E0B;
+  --dark: #0F172A;
+  --grey-600: #475569;
+  --grey-500: #64748B;
+  --grey-400: #94A3B8;
+  --grey-300: #CBD5E1;
+  --grey-200: #E2E8F0;
+  --grey-100: #F1F5F9;
+  --grey-50: #F8FAFC;
+  --white: #FFFFFF;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--dark); line-height: 1.6; background: var(--white); }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.98); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); height: 64px; display: flex; align-items: center; padding: 0 40px; }
+.nav-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 22px; font-weight: 800; color: var(--navy-dark); text-decoration: none; letter-spacing: -0.5px; }
+.nav-logo span { display: block; font-size: 8px; font-weight: 600; letter-spacing: 3px; color: var(--grey-500); text-transform: uppercase; }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-signup { padding: 8px 20px; background: transparent; color: var(--navy-dark); border: 1.5px solid var(--grey-300); border-radius: 8px; font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.nav-lang { font-size: 13px; color: var(--grey-500); font-weight: 600; }
+
+/* HERO */
+.hero { min-height: 620px; background: url('https://raw.githubusercontent.com/tmgm5258/rafcontentauditv1/941215a77d2c5a665f180987767d5fb12b14c14d/banner.png') center center / cover no-repeat; padding: 120px 40px 80px; position: relative; display: flex; align-items: center; }
+.hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+.hero-text { max-width: 480px; }
+.hero-text h1 { font-size: 42px; font-weight: 800; color: var(--navy-dark); line-height: 1.15; margin-bottom: 16px; }
+.hero-text h2 { font-size: 16px; font-weight: 400; color: var(--grey-600); margin-bottom: 28px; line-height: 1.6; }
+.hero-cta { display: inline-flex; align-items: center; padding: 14px 36px; background: var(--navy-dark); color: white; font-size: 16px; font-weight: 700; border-radius: 30px; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.hero-tc { font-size: 12px; color: var(--grey-500); margin-top: 40px; }
+/* SOCIAL SIDEBAR */
+.social-sidebar { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 999; display: flex; flex-direction: column; gap: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+.social-sidebar a { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; text-decoration: none; transition: opacity 0.3s; }
+.social-sidebar a:hover { opacity: 0.85; }
+.social-sidebar .sb-fb { background: #1877F2; }
+.social-sidebar .sb-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-sidebar .sb-yt { background: #FF0000; }
+.social-sidebar .sb-x { background: #000000; }
+.social-sidebar .sb-li { background: #0A66C2; }
+
+/* SECTIONS COMMON */
+.section { padding: 80px 40px; }
+.section-white { background: var(--white); }
+.section-light { background: var(--grey-50); }
+.section-dark { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%); color: white; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-title { font-size: 34px; font-weight: 800; color: var(--dark); text-align: center; margin-bottom: 8px; }
+.section-subtitle { font-size: 16px; color: var(--grey-600); text-align: center; margin-bottom: 48px; font-weight: 400; }
+
+/* HOW TO GET STARTED */
+.toggle-wrap { display: flex; justify-content: center; margin-bottom: 40px; }
+.toggle { display: flex; gap: 0; border-bottom: 2px solid var(--grey-200); }
+.toggle-btn { padding: 10px 32px; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; font-family: var(--font); font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; background: transparent; color: var(--grey-400); }
+.toggle-btn.active { color: var(--navy-dark); border-bottom-color: var(--blue-primary); }
+.steps { display: none; }
+.steps.active { display: block; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; margin-bottom: 32px; }
+.step-card { text-align: center; position: relative; padding: 28px 24px 32px; background: var(--grey-50); border-radius: 20px; border: 2px solid transparent; transition: all 0.3s; }
+.step-num { width: 48px; height: 48px; border-radius: 14px; background: transparent; border: 2px solid var(--blue-primary); color: var(--blue-primary); font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 0 16px 0; }
+.step-icon { width: 100%; max-width: 200px; height: 180px; margin: 0 auto 20px; }
+.step-icon img { width: 100%; height: 100%; object-fit: contain; }
+.step-title { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+.step-desc { font-size: 14px; color: var(--grey-500); line-height: 1.6; }
+.steps-cta-wrap { text-align: center; margin-top: 8px; }
+.steps-cta { display: inline-flex; padding: 14px 40px; background: var(--navy-dark); color: white; font-size: 16px; font-weight: 700; border-radius: 30px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.steps-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.steps-tc { text-align: center; font-size: 12px; color: var(--grey-500); margin-top: 12px; }
+
+/* SHARING SECTION */
+.sharing-section { padding: 60px 40px; background: var(--grey-50); }
+.sharing-card { max-width: 1200px; margin: 0 auto; border-radius: 24px; overflow: hidden; background: url('https://raw.githubusercontent.com/tmgm5258/rafcontentauditv1/dd553a0e10afb8b5fcda95ed35831b75ea72826e/We%20Just%20Made%20Sharing%20TMGM%20Easy.png') center center / cover no-repeat; min-height: 520px; display: flex; align-items: center; padding: 80px 72px; position: relative; }
+.sharing-content { max-width: 480px; }
+.sharing-content h2 { font-family: 'Poppins', sans-serif; font-size: 55px; font-weight: 500; color: var(--navy-dark); line-height: 65px; letter-spacing: 0; margin-bottom: 24px; }
+.sharing-content h2 strong { font-weight: 700; }
+.sharing-content p { font-size: 15px; color: var(--grey-600); line-height: 1.7; margin-bottom: 28px; }
+.sharing-cta { display: inline-flex; padding: 14px 36px; background: var(--navy-dark); color: white; font-size: 15px; font-weight: 700; border-radius: 30px; text-decoration: none; transition: transform 0.2s; }
+.sharing-cta:hover { transform: translateY(-2px); }
+
+/* REWARD STRUCTURE */
+.reward-card-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+.reward-card-img { max-width: 380px; width: 100%; border-radius: 20px; display: block; }
+.reward-tc { text-align: center; font-size: 12px; color: var(--grey-500); margin-top: 20px; }
+
+/* FAQ */
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--grey-200); }
+.faq-question { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; cursor: pointer; gap: 16px; }
+.faq-question h3 { font-size: 15px; font-weight: 600; color: var(--dark); }
+.faq-chevron { width: 20px; height: 20px; color: var(--grey-400); transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-answer { display: none; padding: 0 0 20px; font-size: 14px; color: var(--grey-600); line-height: 1.7; }
+.faq-item.open .faq-answer { display: block; }
+
+/* CTA BANNER */
+.cta-banner { padding: 48px 40px; background: linear-gradient(135deg, var(--blue-primary), #1E40AF, var(--blue-hover)); position: relative; overflow: hidden; }
+.cta-banner::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); }
+.cta-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+.cta-text h3 { font-size: 28px; font-weight: 800; color: white; margin-bottom: 6px; }
+.cta-text h3 .green { color: #22C55E; }
+.cta-text p { font-size: 15px; color: rgba(255,255,255,0.75); }
+.cta-buttons { display: flex; align-items: center; gap: 20px; }
+.cta-btn-white { background: white; color: var(--blue-primary); padding: 14px 36px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.3s; font-family: var(--font); }
+.cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.cta-btn-ghost { color: white; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+/* CONNECT / FOOTER */
+.connect-section { padding: 48px 40px 24px; background: white; border-top: 1px solid var(--grey-200); }
+.connect-title { text-align: center; font-size: 20px; font-weight: 700; color: var(--dark); margin-bottom: 20px; }
+.footer-social-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 36px; }
+.footer-social-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--grey-100); display: flex; align-items: center; justify-content: center; color: var(--grey-600); font-size: 18px; text-decoration: none; transition: all 0.3s; }
+.footer-social-icon:hover { background: var(--blue-primary); color: white; }
+.footer-info { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 32px 0; border-top: 1px solid var(--grey-200); }
+.footer-logo-text { font-size: 24px; font-weight: 800; color: var(--dark); letter-spacing: 1.5px; }
+.footer-logo-sub { font-size: 7px; color: var(--grey-500); letter-spacing: 3.5px; text-transform: uppercase; }
+.footer-contact { margin-top: 16px; font-size: 12px; color: var(--grey-600); line-height: 2; }
+.footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.footer-links a { font-size: 12px; color: var(--grey-600); text-decoration: none; line-height: 2; transition: color 0.3s; }
+.footer-links a:hover { color: var(--blue-primary); }
+
+/* DISCLAIMER */
+.disclaimer { background: var(--grey-50); padding: 32px 40px; border-top: 1px solid var(--grey-200); }
+.disclaimer-inner { max-width: 1100px; margin: 0 auto; }
+.disclaimer-title { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+.disclaimer-text { font-size: 11px; color: var(--grey-500); line-height: 1.8; margin-bottom: 24px; }
+.disclaimer-text strong { color: var(--grey-600); }
+.reg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding-top: 20px; border-top: 1px solid var(--grey-200); }
+.reg-entity { font-size: 11px; color: var(--grey-500); line-height: 1.7; }
+.reg-entity h4 { font-size: 12px; font-weight: 700; color: var(--grey-700); margin-bottom: 4px; }
+.reg-entity p { font-size: 11px; color: var(--grey-500); line-height: 1.6; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .social-sidebar { display: none; }
+  .hero { min-height: 400px; padding: 100px 20px 60px; background-position: right center; }
+  .hero-text h1 { font-size: 28px; }
+  .hero-text { max-width: 100%; }
+  .nav { padding: 0 20px; }
+  .section { padding: 60px 20px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 24px; }
+  .sharing-inner { grid-template-columns: 1fr; }
+  .sharing-card { min-height: 300px; padding: 40px 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-info { grid-template-columns: 1fr; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
+  .cta-inner { flex-direction: column; text-align: center; gap: 24px; }
+  .cta-buttons { flex-direction: column; gap: 12px; }
+  .reg-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">TMGM<span>Trade The World</span></a>
+    <div class="nav-right">
+      <a href="#" class="nav-signup">Portal</a>
+      <span class="nav-lang">🇬🇧</span>
+    </div>
+  </div>
+</nav>
+
+<!-- SOCIAL SIDEBAR -->
+<div class="social-sidebar">
+  <a href="#" class="sb-fb"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+  <a href="#" class="sb-ig"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+  <a href="#" class="sb-yt"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+  <a href="#" class="sb-x"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a href="#" class="sb-li"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+</div>
+
+<!-- HERO BANNER -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Earn $50 by<br><strong>Referring Friends!</strong></h1>
+      <h2>Deposit &amp; Trade, and both of you can earn $50!</h2>
+      <a href="https://portal.tmgm-sea.com/refer-friends/invite-friends" target="_blank" class="hero-cta">Refer Now</a>
+      <div class="hero-tc">*Terms &amp; Conditions Apply</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO GET STARTED -->
+<section id="steps" class="section section-white">
+  <div class="section-inner">
+    <h2 class="section-title">How to Get Started?</h2>
+    <div class="toggle-wrap">
+      <div class="toggle">
+        <button class="toggle-btn active" onclick="switchSteps('new')">New User</button>
+        <button class="toggle-btn" onclick="switchSteps('existing')">Existing User</button>
+      </div>
+    </div>
+
+    <!-- NEW USER -->
+    <div id="steps-new" class="steps active">
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon"><img src="https://raw.githubusercontent.com/tmgm5258/TMGMQ2ROWECNPromo/089f692ac09417a69cc17bfb197f6bd6fc8952fa/open-live-account.png" alt="Open Live Account"></div>
+          <div class="step-title">Open Live Account</div>
+          <div class="step-desc">Create a Live Account with TMGM.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon"><img src="https://raw.githubusercontent.com/tmgm5258/rafcontentauditv1/1a51e089b938f55994185b243a9768366313e4b5/share%20your%20referral%20link.png" alt="Share Your Referral Link"></div>
+          <div class="step-title">Share Your Referral Link</div>
+          <div class="step-desc">Get your unique link / QR Code from the client portal and start sharing to your friends!</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon"><img src="https://raw.githubusercontent.com/tmgm5258/TMGMQ2ROWECNPromo/089f692ac09417a69cc17bfb197f6bd6fc8952fa/receive-rewards.png" alt="Receive Your Rewards"></div>
+          <div class="step-title">Receive Your Rewards</div>
+          <div class="step-desc">Once your referred friend successfully completes their required task, you and your friend will both be rewarded.</div>
+        </div>
+      </div>
+      <div class="steps-cta-wrap">
+        <a href="https://portal.tmgm-sea.com/register" target="_blank" class="steps-cta">Join Now</a>
+      </div>
+    </div>
+
+    <!-- EXISTING USER -->
+    <div id="steps-existing" class="steps">
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon"><img src="https://raw.githubusercontent.com/tmgm5258/rafcontentauditv1/e22c8e4fc161b94ae1baffd602135ee735e99d92/Opt-In%20To%20The%20Promotion.png" alt="Opt-In To The Promotion"></div>
+          <div class="step-title">Opt-In To The Promotion</div>
+          <div class="step-desc">Login to your TMGM Account and get your referral link; the first step towards passive income</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon"><img src="https://raw.githubusercontent.com/tmgm5258/rafcontentauditv1/1a51e089b938f55994185b243a9768366313e4b5/share%20your%20referral%20link.png" alt="Start Referring Users"></div>
+          <div class="step-title">Start Referring Users</div>
+          <div class="step-desc">Share your link to your friends to start getting rewards.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon"><img src="https://raw.githubusercontent.com/tmgm5258/TMGMQ2ROWECNPromo/089f692ac09417a69cc17bfb197f6bd6fc8952fa/receive-rewards.png" alt="Get $50 Rewards"></div>
+          <div class="step-title">Get $50 Rewards</div>
+          <div class="step-desc">Once your referred friend completes their tasks, both you and your friend will receive rewards!</div>
+        </div>
+      </div>
+      <div class="steps-cta-wrap">
+        <a href="https://portal.tmgm-sea.com/refer-friends/invite-friends" target="_blank" class="steps-cta">I Want to Refer Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WE JUST MADE SHARING TMGM EASY -->
+<section class="sharing-section">
+  <div class="sharing-card">
+    <div class="sharing-content">
+      <h2>We Just Made<br><strong>Sharing TMGM Easy</strong></h2>
+      <p>Use our One-Click Share Feature to promote TMGM effortlessly across five social platforms. Plus, access to the ready-to-use marketing toolkit with your referral code built in for instant scanning.</p>
+      <a href="https://portal.tmgm-sea.com/refer-friends/invite-friends" target="_blank" class="sharing-cta">Start Sharing Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- REWARD STRUCTURE -->
+<section class="section section-light">
+  <div class="section-inner">
+    <h2 class="section-title">Reward Structure</h2>
+    <p class="section-subtitle">Referees must successfully open a live account in order for both Referral and Referee to claim rewards</p>
+    <div class="reward-card-wrap">
+      <img src="https://raw.githubusercontent.com/tmgm5258/rafcontentauditv1/509f3a64373608ae8a69c85ee564a6e096ac029b/total%20rewards.png" alt="Total Rewards - USD $50 - You Get $50, Your Friend Gets $50 - First Time Deposit $100 - Trade 1 lot" class="reward-card-img">
+    </div>
+    <div class="reward-tc">*Terms and Conditions Apply</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-white">
+  <div class="section-inner">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-subtitle">Got any questions? Maybe they can be answered below!</p>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>How do I earn my Refer-A-Friend reward?</h3>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="faq-answer">
+          To earn your $50 reward, your referred friend must complete the following within 90 days of setting up their Trading Account:<br><br>
+          1. Make a first-time deposit of at least USD $100<br>
+          2. Trade a minimum of 1 standard lot<br><br>
+          Once your friend completes both tasks, you each receive $50.<br><br>
+          *Terms and Conditions apply.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Who is eligible to participate in the Refer-A-Friend program?</h3>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="faq-answer">
+          1. This promotion is only open to registered users from SEA and ROW regions.<br>
+          (View all eligible countries in our Terms and Conditions)<br><br>
+          2. The referee must not have any existing account with TMGM.<br><br>
+          3. Both Referrer &amp; Referee are non-IB clients of TMGM.<br><br>
+          To participate, login into your TMGM Account and head over to the Refer-A-Friend Tab and Click on "Invite Friends". Once you have gathered your referral link / QR Code, you're ready to share it to your friends or through other methods like Social Media.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Can I refer friends who are already customers? How many friends can I refer?</h3>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="faq-answer">
+          No, you can't refer friends who are already TMGM customers as they will be considered invalid. However, you can refer to as many friends as you want, as long as they do not have a TMGM Account and are a non-IB client of TMGM.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>How do I know if my friend has signed up or completed the required actions?</h3>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="faq-answer">
+          Login into your account, find the Refer-A-Friend tab and click on "Invite Friend". Once inside, the details about the user who joined AND their status will be shown there!
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>What happens if two people refer to the same friend?</h3>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="faq-answer">
+          If two people refer to the same friend, that friend will have to choose which referral link / QR Code they want to use to sign-up with.<br><br>
+          Scenario 1: Referrer A &amp; Referrer B sends referral links to Friend C. Friend C decides they want to use Referrer A's referral link to complete their sign-up. Friend C will be under Referrer A.<br><br>
+          Scenario 2: Referrer A &amp; Referrer B sends referral links to Friend C. Friend C decides to click on Referrer A's link however decides to not proceed to sign up; they then click on Referrer B's link and continues sign up using their link. Friend C will then be under Referrer B instead.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Can I instantly withdraw my rewards?</h3>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <div class="faq-answer">
+          Yes, you can! You can instantly withdraw your rewards as soon as you receive them!
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GET STARTED CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h3><span class="green">Get Started!</span></h3>
+      <p>Sign up and access the Global Markets in less than 3 minutes!</p>
+    </div>
+    <div class="cta-buttons">
+      <a href="https://portal.tmgm-sea.com/register" target="_blank" class="cta-btn-white">Start Trading</a>
+      <a href="#" class="cta-btn-ghost">or Try Demo Account</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT WITH US -->
+<section class="connect-section">
+  <h3 class="connect-title">Connect with Us</h3>
+  <div class="footer-social-row">
+    <a href="#" class="footer-social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+    <a href="#" class="footer-social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    <a href="#" class="footer-social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <a href="#" class="footer-social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    <a href="#" class="footer-social-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  </div>
+  <div class="footer-info">
+    <div>
+      <div class="footer-logo-text">TMGM</div>
+      <div class="footer-logo-sub">Trade The World</div>
+      <div class="footer-contact">
+        Phone: +61 2 8039 8365<br>
+        Fax: +61 2 8628 8388<br>
+        Email: support@tmgm.com<br>
+        Web: www.tmgm.com
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Client Agreement</a>
+      <a href="#">Best Execution Policy for Trading CFDs</a>
+      <a href="#">Conflict of Interest Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Risk Warning Notice</a>
+      <a href="#">Complaint Handling Policy</a>
+      <a href="#">Hedging Counterparty Policy</a>
+      <a href="#">Swap Free Account Terms and Conditions</a>
+      <a href="#">Warning of Fully Hedged Stop Out</a>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="disclaimer">
+  <div class="disclaimer-inner">
+    <p class="disclaimer-title">Disclaimer:</p>
+    <div class="disclaimer-text">
+      The information provided on this website is general in nature only and does not constitute personal financial advice. Before acting on any information on this website, you should consider the appropriateness of the information having regard to your objectives, financial situation and needs. Investing in CFDs and Margin FX Contracts carries significant risk and is not suitable for all investors. You may lose more than your initial deposit. You don't own, or have, any interest in the underlying assets. We recommend that you seek independent advice and ensure fully understand the risks involved before trading. It is important that you read and consider disclosure documents before you acquire any product listed on this website. The information and advertisements offered on this website are not intended for use by any person in any country or jurisdiction where such use is contrary to the local laws and regulations. Products and Services offered on this website are not intended for residents of the United States.
+      <p style="margin-top:8px; font-style:italic;">TMGM is licensed and regulated in various jurisdictions.</p>
+    </div>
+    <div class="reg-grid">
+      <div class="reg-entity">
+        <h4>Trademax Australia Limited</h4>
+        <p>trading as TMGM, is regulated by the Australian Securities and Investments Commission (ASIC), AFSL no. 436416 and is located at Tower1, 520 Bourke Street, Melbourne, VIC 3000, Australia.<br>Email: support@tmgm.com.au</p>
+      </div>
+      <div class="reg-entity">
+        <h4>Trademax Global Limited</h4>
+        <p>trading as TMGM, is authorised and regulated by the Vanuatu Financial Services Commission (VFSC), registration number 40356 and is registered at 3rd Floor Bay View House, Les Highway, Port Vila, Vanuatu.<br>Email: support@tmgm.com</p>
+      </div>
+      <div class="reg-entity">
+        <h4>Trademax Global Markets (INT)</h4>
+        <p>trading as TMGM, is authorised and regulated by the Financial Services Authority (FSA) of Seychelles, with licence number SD078. Registered at Office B11, Providence Complex, Providence, Mahé, Seychelles.<br>Email: support@tmgm.com</p>
+      </div>
+      <div class="reg-entity">
+        <h4>Trademax Global Markets International</h4>
+        <p>Pty Ltd, trading as TMGM, is authorised and regulated by the Financial Services Commission (FSC) with licence no. GB21026703, registered at C/o AXIS Corp Solutions (Mauritius) Ltd, Level 2, Sir William Newton Street, Port Louis, Mauritius.<br>Email: support@tmgm.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function switchSteps(type) {
+  document.querySelectorAll('.steps').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('steps-' + type).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+
+</body>
+</html>
